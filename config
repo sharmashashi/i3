@@ -49,7 +49,7 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec i3-sensible-terminal
+bindsym $mod+Return exec kitty 
 
 # kill focused window
 bindsym $mod+Shift+q kill
@@ -187,9 +187,66 @@ bindsym $mod+a mode "resize"
 # finds out, if available)
 bar {
         status_command i3blocks
-	font pango:FontAwesome 8
+	font pango:FontAwesome 9
+	#mode hide
+	#modifier Mod1
+	position top
+	status_command i3status | i3status-title-on-bar --color '#FFBF00'
+	colors {
+        background #282a36
+        statusline #f8f8f2
+        separator  #44475a
+
+        #                  border  bg      text
+        focused_workspace  #bd93f9 #bd93f9 #282a36
+        active_workspace   #44475a #44475a #f8f8f2
+        inactive_workspace #282a36 #282a36 #bfbfbf
+        urgent_workspace   #ff5555 #ff5555 #f8f8f2
+    }
 }
 
 exec --no-startup-id feh --bg-fill ~/Pictures/wallpaper.jpg
 bindsym $mod+Shift+o exec i3lock -i ~/Pictures/lockscreen.png
 
+exec --no-startup-id bash ~/.config/redshift/setupredshift.sh start
+
+
+set $base   #1e1e2e
+set $mantle #181825
+set $text   #cdd6f4
+set $mauve  #cba6f7
+set $lavender #b4befe
+set $red    #f38ba8
+
+# --- Window Appearance ---
+# class                 border  bground text    indicator child_border
+client.focused          $lavender $lavender $base $mauve    $lavender
+client.focused_inactive $mantle   $mantle   $text $mantle   $mantle
+client.unfocused        $mantle   $mantle   $text $mantle   $mantle
+client.urgent           $red      $red      $base $red      $red
+# --- Border Style ---
+# 'pixel' removes the thick title bar for a cleaner look
+default_border pixel 2
+default_floating_border normal 2
+hide_edge_borders smart
+# Add space between windows
+gaps inner 4
+gaps outer 2
+
+# Only show gaps when there is more than one window
+smart_gaps on
+
+
+# Center the title bar text (Native feature)
+title_align center
+
+# Make title bars very thin or thick for a specific "vibe"
+default_border normal 1
+
+
+
+default_border pixel 2
+default_floating_border pixel 2
+
+# Ensure all windows (including already open ones) follow this rule
+for_window [class="^.*"] border pixel 2
